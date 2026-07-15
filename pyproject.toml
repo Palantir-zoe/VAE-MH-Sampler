@@ -1,0 +1,85 @@
+[project]
+name = "vae-mh-sampler"
+version = "1.0.0"
+description = "VAE-assisted Metropolis-Hastings samplers for multimodal target distributions"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "arviz>=0.22.0",
+    "corner>=2.2.3",
+    "matplotlib>=3.10.7",
+    "normflows>=1.7.3",
+    "pygtc>=0.5.0",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.16.0",
+    "seaborn>=0.13.2",
+    "torch>=2.11.0",
+]
+
+
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+reportOptionalSubscript = "none"  # "none", "information", "error"
+reportIncompatibleMethodOverride = "none"  # "none", "information", "error"
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+exclude = [".venv"]
+extend-exclude = ["tests"]
+
+[tool.ruff.lint]
+extend-select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "D",   # pydocstyle (docstring conventions)
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "YTT", # flake8-2020
+    "ANN", # flake8-annotations
+    "S",   # flake8-bandit
+    "B",   # flake8-bugbear
+    "A",   # flake8-builtins
+    "C4",  # flake8-comprehensions
+    "RUF", # Ruff-specific rules
+]
+
+ignore = [
+    "ANN001",  # Missing type annotation of function argument
+    "ANN002",  # Missing type annotation for `*args`
+    "ANN003",  # Missing type annotation for `**kwargs`
+    "ANN201",  # Missing return type of public function
+    "ANN202",  # Missing return type of private function
+    "ANN204",  # Missing return type annotation for special method `__init__`
+    "ANN205",  # Missing return type annotation for staticmethod
+    "D102",  # Missing docstring in public method
+    "D103",  # Missing docstring in public function
+    "D107",  # Missing docstring in `__init__`
+    "D204",  # 1 blank line required after class docstring
+    "D417",  # Missing argument description in the docstring
+    "RUF002",  # Docstring contains ambiguous `鈥揱 (EN-DASH)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+ignore_missing_imports = true
+
+[tool.black]
+line-length = 120
+skip-magic-trailing-comma = true
+
+[tool.isort]
+line_length = 120
+profile = "black"
+include_trailing_comma = true
+
